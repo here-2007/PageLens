@@ -1,0 +1,14 @@
+include LICENSE THIRD_PARTY.md CHANGELOG.md
+include .gitignore
+recursive-include .github *.yml *.md
+recursive-include src/pagelens_retrieval *.json
+recursive-include docs *.md *.pdf
+recursive-include requirements *.txt
+recursive-include config *.json
+recursive-include scripts *.py *.sh *.md
+graft third_party
+recursive-include tests *.py
+global-exclude *.py[cod]
+global-exclude .DS_Store
+prune third_party/vision/__pycache__
+prune third_party/rl_training/__pycache__

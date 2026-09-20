@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagelens"
+version = "0.3.0"
+description = "Visual document question answering with page-level source citations"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md", "third_party/vision/LICENSE", "third_party/rl_training/LICENSE"]
+authors = [{name = "here-2007"}]
+dependencies = ["numpy>=1.26,<3", "Pillow>=10.4", "PyMuPDF>=1.24"]
+
+[project.urls]
+Repository = "https://github.com/here-2007/PageLens"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+inference = [
+    "numpy==1.26.4",
+    "torch==2.1.2",
+    "torchvision==0.16.2",
+    "transformers==4.40.2",
+    "sentencepiece==0.1.99",
+    "timm==0.9.16",
+    "einops>=0.7,<1",
+    "accelerate==0.27.0",
+]
+batch = ["vllm==0.9.1", "transformers==4.51.3", "qwen-vl-utils==0.0.11"]
+research = ["datasets>=2.10.1", "editdistance", "jmespath", "Levenshtein", "pytrec_eval==0.5"]
+conversion = ["pdf2image", "fpdf2", "pywin32; sys_platform == 'win32'"]
+ocr = ["pytesseract"]
+
+[project.scripts]
+pagelens-index = "pagelens.index:main"
+pagelens-ask = "pagelens.answer:main"
+pagelens-predict = "pagelens.predict:main"
+pagelens-evaluate = "pagelens.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pagelens*", "pagelens_retrieval*"]
+
+[tool.setuptools.package-data]
+pagelens_retrieval = ["modeling/modeling_siglip/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 119
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
