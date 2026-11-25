@@ -1,0 +1,23 @@
+# Install the PageLens vision component
+
+Use the compatible retrieval environment described in the root PageLens workflow
+guide. From the PageLens repository root:
+
+```bash
+python -m venv .venv-retrieval
+source .venv-retrieval/bin/activate
+python -m pip install -r requirements/retrieval.txt
+python -m pip install -e '.[research]'
+python -m pip install -e ./third_party/vision
+```
+
+The installed package keeps its `timm` name. Check the installation without
+loading model weights:
+
+```bash
+python -c "import timm; print(timm.__version__)"
+```
+
+Use separate environments for the retrieval and newer batch/training dependency
+profiles. Retain model IDs, weight licenses, and registry names when configuring
+or modifying the bundled source.
