@@ -106,7 +106,3 @@ See [development instructions](docs/development.md), the [workflow guide](docs/w
 - `third_party/rl_training`: the veRL-derived training framework, reward functions, checkpoint merger, and tests.
 
 Application names and paths use PageLens. Third-party package names, checkpoint architecture identifiers, source notices, and actual remote model/dataset IDs remain accurate.
-
-## Attribution and license
-
-Source provenance and external model terms are recorded in [THIRD_PARTY.md](THIRD_PARTY.md). Retained code is distributed with its applicable notices and the [Apache-2.0 license](LICENSE). No model-training results or benchmark improvements are claimed.
